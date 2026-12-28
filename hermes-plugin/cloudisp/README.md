@@ -40,7 +40,7 @@ consumo, respuesta) desde el del perfil. Cada instancia lee los ajustes del perf
 Si el plugin no carga, el MCP (con `CLOUDISP_REQUIRE_OPERATOR=1`) rechaza toda escritura: no hay escrituras sin
 plugin. Con el plugin cargado pero sin `write_tools.json` el registro falla (no queda ningún hook a medias).
 
-## Hallazgos de la verificación (fuente de CT 108, sólo lectura)
+## Hallazgos de la verificación (fuente de CT 211, sólo lectura)
 
 | Supuesto del plan | Resultado |
 | --- | --- |
@@ -94,7 +94,7 @@ adaptador de Telegram que sobreescriba `send_exec_approval` se saltearía el par
 | `mark_recommended`: `tools.clarify_tool.mark_recommended` → identidad | Las opciones de `clarify` salen tal cual («✅ Confirmar», sin «(Recommended)»). La limpieza de la respuesta del usuario sigue funcionando. | Aparece «(Recommended)». |
 | `send_exec_approval`: `gateway.platforms.base.BasePlatformAdapter.send_exec_approval` envuelto | Sólo si el comando es `<mcp__…> (plugin approval rule)` y la descripción empieza con «✍️ Confirmá: »: pone la acción y el detalle en español y pasa `allow_session=False`, `allow_permanent=False` (quedan Aprobar y Denegar). Cualquier otra aprobación sigue igual. | Tarjeta con el nombre interno y cuatro botones. |
 
-Verificados contra el código real de CT 108 (`BasePlatformAdapter` renderizando la tarjeta con el pack y el parche: «⚠️ Necesito tu confirmación…
+Verificados contra el código real de CT 211 (`BasePlatformAdapter` renderizando la tarjeta con el pack y el parche: «⚠️ Necesito tu confirmación…
 / Reiniciar la ONU / Detalle: Abonado: 2861», botones Aprobar y Denegar), pero no dentro de un gateway vivo. Si una actualización de Hermes los rompe, la matriz de pruebas lo muestra en G8/G9.
 
 ## Salud y arranque
